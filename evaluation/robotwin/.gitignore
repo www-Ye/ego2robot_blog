@@ -1,0 +1,24 @@
+models/
+data/
+__pycache__/
+**/checkpoints/
+result/
+*.zip
+viewer_show.*
+eval_video/
+eval_result/
+policy/weights/*
+envs/curobo/
+task_config/*
+!task_config/_*.yml
+!task_config/demo_*.yml
+assets/*
+!assets/_download.py
+**/.DS_Store
+.vscode
+/config.json
+/*.json*
+/*.txt
+
+# Local, unreleased policy adapters (real model wiring stays out of the release)
+policy/_local*/

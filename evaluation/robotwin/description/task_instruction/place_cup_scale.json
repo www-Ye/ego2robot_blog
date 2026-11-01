@@ -1,0 +1,46 @@
+{
+  "full_description": "use one arm to grab the cup and put it on the electronic scale",
+  "schema": "{A} notifies the scale, {B} notifies the cup, {a} notifies the arm to grab the cup",
+  "preference": "num of words should not exceed 10. Degree of detail avg is six.",
+  "seen": [
+    "Use {a} to grab {B} for {A}.",
+    "Place {B} on {A} after picking it.",
+    "Grab {B} with {a} and set it on {A}.",
+    "Lift {B} with {a} and position it on {A}.",
+    "Pick {B} and carefully move it to {A}.",
+    "Grab {B}, then place it smoothly on {A}.",
+    "Use {a} to hold {B} and drop it on {A}.",
+    "Lift {B} and stick it on {A} carefully.",
+    "Hold {B} with {a}, set it down on {A}.",
+    "Pick {B} and lay it down gently onto {A}.",
+    "Set {B} down on {A} using one arm.",
+    "Place {B} on {A} with one arm.",
+    "Lift {B} and place on {A}.",
+    "Pick up {B} and set it on {A}.",
+    "Grab {B} and drop it on {A}."
+  ],
+  "unseen": [
+    "Grab {B} and set it on {A}.",
+    "Pick {B} up and put it on {A}.",
+    "Use one arm to pick {B} for {A}.",
+    "Grab {B} and place it on {A}.",
+    "Use {a} to put {B} on {A}.",
+    "With {a}, grab {B} and position it on {A}.",
+    "Grab {B} and put it on {A}.",
+    "Pick up {B} and set it on {A}.",
+    "Put {B} on {A}.",
+    "Take {B} and place it on {A}."
+  ],
+  "paraphrased": [
+    "Put {B} on {A}.",
+    "Set {B} on the {A} using {a}.",
+    "Place {B} onto {A}.",
+    "Take {B} and drop it on {A}.",
+    "Lay {B} on {A} with {a}.",
+    "Get {B} onto {A}.",
+    "Use {a} to place {B} on {A}.",
+    "Position {B} right on {A}.",
+    "Move {B} to {A} and set it down.",
+    "Rest {B} on top of {A}."
+  ]
+}

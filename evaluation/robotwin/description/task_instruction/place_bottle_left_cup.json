@@ -1,0 +1,34 @@
+{
+  "full_description": "use appropriate arm to place the bottle on the left of the cup",
+  "schema": "{A} notifies the bottle, {B} notifies the cup, {a} notifies the arm to grab the bottle",
+  "preference": "num of words should not exceed 10. STRESS THE 'left'.",
+  "seen": [
+    "Grab {A} using {a} and place left of {B}.",
+    "Place {A} on the left of {B}.",
+    "With {a}, position {A} left of {B}.",
+    "Position {A} to the left of {B}.",
+    "Using {a}, move {A} left of {B}.",
+    "Move {A} to the left of {B}.",
+    "Use {a} and place {A} left of {B}.",
+    "Set {A} left of {B}.",
+    "With {a}, set {A} on the left of {B}.",
+    "Carefully position {A} to the left of {B}.",
+    "Place {A} left of {B} using {a}.",
+    "Put {A} on the left side of {B}.",
+    "Grab {A} with {a} and set left of {B}.",
+    "Use {a} to move {A} to {B}'s left.",
+    "Use {a} to position {A} left of {B}."
+  ],
+  "unseen": [
+    "Use {a} to put {A} left of {B}.",
+    "Set {A} on the left side of {B}.",
+    "Set {A} to the left of {B}.",
+    "Position {A} on the left of {B}.",
+    "Grab {A} and place left of {B}.",
+    "Set {A} down to the left of {B}.",
+    "Pick {A} and set it left of {B}.",
+    "Use {a} to place {A} left of {B}.",
+    "Set {A} on the left side of {B}.",
+    "Place {A} to the left of {B} using {a}."
+  ]
+}

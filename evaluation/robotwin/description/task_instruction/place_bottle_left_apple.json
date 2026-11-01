@@ -1,0 +1,31 @@
+{
+    "seen": [
+        "Place the {A} to the left of the {B}.",
+        "Move the {A} so it is to the left of the {B}.",
+        "Set the {A} down on the left side of the {B}.",
+        "Put the {A} next to the {B}, on its left.",
+        "Position the {A} to the left of the {B}.",
+        "Bring the {A} and place it left of the {B}.",
+        "Take the {A} and set it to the left of the {B}.",
+        "Relocate the {A} to the left of the {B}.",
+        "Grab the {A} and put it on the left side of the {B}.",
+        "Pick up the {A} and place it to the left of the {B}.",
+        "Transfer the {A} to the left of the {B}.",
+        "Move the {A} beside the {B}, on the left.",
+        "Shift the {A} to the left of the {B}.",
+        "Carry the {A} to the left side of the {B}.",
+        "Place the {A} on the left-hand side of the {B}."
+    ],
+    "unseen": [
+        "Get the {A} over to the left of the {B}.",
+        "Drop the {A} to the left of the {B}.",
+        "Slide the {A} so it ends up left of the {B}.",
+        "Set the {A} beside the {B} on its left side.",
+        "Transport the {A} to the left of the {B}.",
+        "Could you move the {A} to the left of the {B}?",
+        "Reposition the {A} to the left of the {B}.",
+        "Arrange the {A} to the left of the {B}.",
+        "Push the {A} over to the left side of the {B}.",
+        "The {A} needs to go to the left of the {B}."
+    ]
+}

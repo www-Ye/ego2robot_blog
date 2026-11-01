@@ -1,0 +1,73 @@
+# Settings for eval_disentangled.py and aggregate_disentangled.py.
+# task_config     task_config/<task_config>.yml
+# suite           eval_suites/<suite>.txt
+
+leaf:
+  clean:
+    column: Clean
+    task_config: demo_clean
+    suite: base50
+  randomized:
+    column: Rand
+    task_config: demo_randomized
+    suite: base50
+  random_background:
+    column: BG
+    task_config: demo_random_background
+    suite: base50
+  random_light:
+    column: Light
+    task_config: demo_random_light
+    suite: base50
+  random_robot_color:
+    column: Color
+    task_config: demo_random_robot_color
+    suite: base50
+  random_height:
+    column: Height
+    task_config: demo_random_height
+    suite: base50
+  random_clutter:
+    column: Clutter
+    task_config: demo_random_clutter
+    suite: base50
+  random_camera:
+    column: Camera
+    task_config: demo_random_camera
+    suite: base50
+  clean_arx:
+    column: ARX
+    task_config: demo_clean_arx
+    suite: base50
+  clean_ur5:
+    column: UR5
+    task_config: demo_clean_ur5
+    suite: base50
+  clean_franka:
+    column: Franka
+    task_config: demo_clean_franka
+    suite: base50
+  clean_newtasks:
+    column: NewTask
+    task_config: demo_clean
+    suite: unseen_object50
+    # Resample ungraspable initial scenes.
+    env:
+      FAST_GRASP_RETRY: "1"
+  clean_paraphrased:
+    column: Lang
+    task_config: demo_clean_paraphrased
+    suite: base50
+    instruction_type: paraphrased
+
+# Per-dimension averages; Clean and Rand are reported separately.
+aggregate:
+  Visual: [random_background, random_light, random_robot_color]
+  Scene: [random_height, random_clutter, random_camera]
+  Embodiment: [clean_arx, clean_ur5, clean_franka]
+  Task: [clean_newtasks, clean_paraphrased]
+
+# Order the table columns are printed in.
+column_order: [Rand, Clean, BG, Light, Height, Clutter, Camera, Lang, NewTask,
+               Color, ARX, UR5, Franka]
+aggregate_order: [Visual, Scene, Embodiment, Task]

@@ -1,0 +1,54 @@
+urdf_path: ./ur5_wsg_gripper.urdf
+srdf_path: ./ur5.srdf
+joint_stiffness: 1000
+joint_damping: 200
+gripper_stiffnes: 1000
+gripper_damping: 200
+move_group: [ee_link, ee_link]
+ee_joints: [ee_fixed_joint, ee_fixed_joint]
+arm_joints_name:
+- [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint,
+  wrist_3_joint]
+- [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint,
+  wrist_3_joint]
+gripper_name:
+- base: base_joint_gripper_left
+  mimic:
+  - [base_joint_gripper_right, -1.0, 0.0]
+- base: base_joint_gripper_left
+  mimic:
+  - [base_joint_gripper_right, -1.0, 0.0]
+gripper_bias: 0.11
+gripper_scale: [0.01, -0.06]
+homestate:
+- [-0.6321, -2.0469, 2.5533, -0.5064, 0.9368, 3.1416]
+- [-0.7021, -2.0408, 2.5536, -0.5127, 0.8768, 3.1416]
+delta_matrix:
+- [1, 0, 0]
+- [0, 1, 0]
+- [0, 0, 1]
+global_trans_matrix:
+- [1, 0, 0]
+- [0, -1, 0]
+- [0, 0, -1]
+robot_pose:
+- [0, -0.5800, 0.7600, 0.6892, 0, 0, 0.7246]
+- [0, -0.5800, 0.7600, 0.6892, 0, 0, 0.7246]
+planner: curobo
+dual_arm: false
+fix_gripper_name: [finger_left, finger_right]
+static_camera_list:
+- name: head_camera
+  position: [-0.032, -0.45, 1.35]
+  forward: [0, 0.6, -0.8]
+  left: [-1, 0, 0]
+gripper_mapping:
+- [0.2, -0.0026]
+- [0.3, -0.0091]
+- [0.4, -0.0146]
+- [0.5, -0.0201]
+- [0.6, -0.0256]
+- [0.7, -0.0311]
+- [0.8, -0.0366]
+- [0.9, -0.0421]
+- [1.0, -0.0476]

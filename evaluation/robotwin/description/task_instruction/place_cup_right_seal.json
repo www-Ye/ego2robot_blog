@@ -1,0 +1,31 @@
+{
+    "seen": [
+        "Place the {A} to the right of the {B}.",
+        "Move the {A} so it is to the right of the {B}.",
+        "Set the {A} down on the right side of the {B}.",
+        "Put the {A} next to the {B}, on its right.",
+        "Position the {A} to the right of the {B}.",
+        "Bring the {A} and place it right of the {B}.",
+        "Take the {A} and set it to the right of the {B}.",
+        "Relocate the {A} to the right of the {B}.",
+        "Grab the {A} and put it on the right side of the {B}.",
+        "Pick up the {A} and place it to the right of the {B}.",
+        "Transfer the {A} to the right of the {B}.",
+        "Move the {A} beside the {B}, on the right.",
+        "Shift the {A} to the right of the {B}.",
+        "Carry the {A} to the right side of the {B}.",
+        "Place the {A} on the right-hand side of the {B}."
+    ],
+    "unseen": [
+        "Get the {A} over to the right of the {B}.",
+        "Drop the {A} to the right of the {B}.",
+        "Slide the {A} so it ends up right of the {B}.",
+        "Set the {A} beside the {B} on its right side.",
+        "Transport the {A} to the right of the {B}.",
+        "Could you move the {A} to the right of the {B}?",
+        "Reposition the {A} to the right of the {B}.",
+        "Arrange the {A} to the right of the {B}.",
+        "Push the {A} over to the right side of the {B}.",
+        "The {A} needs to go to the right of the {B}."
+    ]
+}

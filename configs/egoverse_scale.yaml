@@ -1,0 +1,60 @@
+# EgoVerse scale dataset — hand-pose GT pipeline
+debug: false
+verbose: false
+skip_existing: true
+n_processes: 1
+
+# Concurrent workers per GPU
+stage_n_processes:
+  base_egoverse: 4
+  arm_segmentation: 4
+  hand_inpaint: 8
+
+# Data paths
+lerobot_data_root: "${oc.env:LEROBOT_DATA_ROOT,/path/to/lerobot_data}"
+processed_data_root_dir: "${oc.env:PROCESSED_DATA_ROOT,/path/to/processed}"
+data_root_dir: "${oc.env:DATA_ROOT,/path/to/processed}"
+demo_name: "egoverse_scale"
+
+# DA3 depth
+da3_model_dir: "${oc.env:DA3_MODEL_DIR,third_party/depth-anything-3/models/DA3-LARGE-1.1}"
+da3_depth: true
+
+# Pipeline
+mode: ["base_egoverse", "action", "smoothing", "arm_segmentation", "hand_inpaint", "robot_inpaint"]
+
+# Multi-node sharding (override on launch)
+num_workers: null
+worker_id: null
+demo_range: null
+max_demos: null
+target_folders: null
+
+# Video / robot
+input_resolution: 320
+output_resolution: 240
+output_resize: true
+robot: "Panda"
+robot_pool: ["Panda", "Kinova3", "Jaco", "IIWA", "UR5e", "Sawyer", "FR3", "xArm7", "UR10e", "ViperX", "WidowX", "ARXL5", "Piper", "YAM", "AlohaAgilex"]
+all_robots: false
+gripper: "Robotiq85"
+bimanual_setup: "shoulders"
+target_hand: "both"
+constrained_hand: true
+depth_for_overlay: true
+minimal_gripper_mask: true
+render: false
+randomize_robot_colors: "none"
+
+# Model paths
+da3_model_root: "${oc.env:DA3_MODEL_ROOT,third_party/depth-anything-3/models}"
+sam3_checkpoint: "${oc.env:SAM3_CHECKPOINT,third_party/sam3/checkpoints/sam3/sam3.pt}"
+
+# Quality control
+rerun_invalid_ratio: null
+
+# Camera overrides
+camera_intrinsics: ""
+camera_extrinsics: ""
+square: false
+epic: false

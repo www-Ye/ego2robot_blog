@@ -1,0 +1,100 @@
+<mujoco model="ur5_dual_arm">
+  <compiler angle="radian"/>
+
+  <default>
+    <joint damping="1.0" armature="0.01"/>
+    <default class="link_inertia">
+      <geom type="sphere" size="0.001" mass="0.1" rgba="0.5 0.5 0.5 0.0"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <body name="footprint" pos="0 0 0">
+
+      <!-- ============ LEFT ARM (UR5-WSG) ============ -->
+      <body name="fl_base_link" pos="-0.295 -0.58 0.76" quat="0.6892 0 0 0.7246">
+        <body name="fl_shoulder_link" pos="0 0 0.089159">
+          <joint name="fl_joint1" type="hinge" axis="0 0 1" range="-10 10"/>
+          <geom class="link_inertia"/>
+          <body name="fl_upper_arm_link" pos="0 0.13585 0" quat="0.7071068 0 0.7071068 0">
+            <joint name="fl_joint2" type="hinge" axis="0 1 0" range="-10 10"/>
+            <geom class="link_inertia"/>
+            <body name="fl_forearm_link" pos="0 -0.1197 0.425">
+              <joint name="fl_joint3" type="hinge" axis="0 1 0" range="-10 10"/>
+              <geom class="link_inertia"/>
+              <body name="fl_wrist_1_link" pos="0 0 0.39225" quat="0.7071068 0 0.7071068 0">
+                <joint name="fl_joint4" type="hinge" axis="0 1 0" range="-10 10"/>
+                <geom class="link_inertia"/>
+                <body name="fl_wrist_2_link" pos="0 0.093 0">
+                  <joint name="fl_joint5" type="hinge" axis="0 0 1" range="-10 10"/>
+                  <geom class="link_inertia"/>
+                  <body name="fl_wrist_3_link" pos="0 0 0.09465">
+                    <joint name="fl_joint6" type="hinge" axis="0 1 0" range="-10 10"/>
+                    <geom class="link_inertia"/>
+                    <body name="fl_ee_link" pos="0 0.0823 0" quat="0.7071068 0 0 0.7071068">
+                      <site name="left_tcp" pos="0.15 0 0" quat="0.7071068 -0.7071068 0 0" size="0.005" rgba="1 0 0 1"/>
+                      <site name="left_camera" pos="0.07 0.032 0.065" quat="0.9800666 0 0.1986693 0" size="0.005" rgba="0 1 0 1"/>
+                      <body name="fl_wsg_base" pos="0 0 0" quat="0.5 0.5 0.5 0.5">
+                        <body name="fl_gripper_left" pos="0 0 0">
+                          <joint name="fl_gripper_joint1" type="slide" axis="1 0 0" range="-10 10"/>
+                          <geom class="link_inertia"/>
+                        </body>
+                        <body name="fl_gripper_right" pos="0 0 0" quat="0 0 0 1">
+                          <joint name="fl_gripper_joint2" type="slide" axis="-1 0 0" range="0.0027 0.055"/>
+                          <geom class="link_inertia"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ============ RIGHT ARM (UR5-WSG) ============ -->
+      <body name="fr_base_link" pos="0.295 -0.58 0.76" quat="0.6892 0 0 0.7246">
+        <body name="fr_shoulder_link" pos="0 0 0.089159">
+          <joint name="fr_joint1" type="hinge" axis="0 0 1" range="-10 10"/>
+          <geom class="link_inertia"/>
+          <body name="fr_upper_arm_link" pos="0 0.13585 0" quat="0.7071068 0 0.7071068 0">
+            <joint name="fr_joint2" type="hinge" axis="0 1 0" range="-10 10"/>
+            <geom class="link_inertia"/>
+            <body name="fr_forearm_link" pos="0 -0.1197 0.425">
+              <joint name="fr_joint3" type="hinge" axis="0 1 0" range="-10 10"/>
+              <geom class="link_inertia"/>
+              <body name="fr_wrist_1_link" pos="0 0 0.39225" quat="0.7071068 0 0.7071068 0">
+                <joint name="fr_joint4" type="hinge" axis="0 1 0" range="-10 10"/>
+                <geom class="link_inertia"/>
+                <body name="fr_wrist_2_link" pos="0 0.093 0">
+                  <joint name="fr_joint5" type="hinge" axis="0 0 1" range="-10 10"/>
+                  <geom class="link_inertia"/>
+                  <body name="fr_wrist_3_link" pos="0 0 0.09465">
+                    <joint name="fr_joint6" type="hinge" axis="0 1 0" range="-10 10"/>
+                    <geom class="link_inertia"/>
+                    <body name="fr_ee_link" pos="0 0.0823 0" quat="0.7071068 0 0 0.7071068">
+                      <site name="right_tcp" pos="0.15 0 0" quat="0.7071068 -0.7071068 0 0" size="0.005" rgba="0 0 1 1"/>
+                      <site name="right_camera" pos="0.07 0.032 0.065" quat="0.9800666 0 0.1986693 0" size="0.005" rgba="0 1 0 1"/>
+                      <body name="fr_wsg_base" pos="0 0 0" quat="0.5 0.5 0.5 0.5">
+                        <body name="fr_gripper_left" pos="0 0 0">
+                          <joint name="fr_gripper_joint1" type="slide" axis="1 0 0" range="-10 10"/>
+                          <geom class="link_inertia"/>
+                        </body>
+                        <body name="fr_gripper_right" pos="0 0 0" quat="0 0 0 1">
+                          <joint name="fr_gripper_joint2" type="slide" axis="-1 0 0" range="0.0027 0.055"/>
+                          <geom class="link_inertia"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,55 @@
+urdf_path: ./panda.urdf
+srdf_path: ./panda.srdf
+joint_stiffness: 1000
+joint_damping: 200
+gripper_stiffnes: 1000
+gripper_damping: 200
+move_group: [panda_hand, panda_hand]
+ee_joints: [panda_eef_aligned_joint, panda_eef_aligned_joint]
+use_child_link_pose: true
+arm_joints_name:
+- [panda_joint1, panda_joint2, panda_joint3, panda_joint4, panda_joint5, panda_joint6,
+  panda_joint7]
+- [panda_joint1, panda_joint2, panda_joint3, panda_joint4, panda_joint5, panda_joint6,
+  panda_joint7]
+gripper_name:
+- base: panda_finger_joint1
+  mimic:
+  - [panda_finger_joint2, 1.0, 0.0]
+- base: panda_finger_joint1
+  mimic:
+  - [panda_finger_joint2, 1.0, 0.0]
+gripper_bias: 0.08
+gripper_scale: [-0.01, 0.05]
+homestate:
+- [0.7447, -1.5106, -0.5674, -2.7494, -1.7331, 2.5546, 1.8551]
+- [0.784, -1.4247, -0.4684, -2.7503, -1.7658, 2.4975, 2.0127]
+delta_matrix:
+- [1, 0, 0]
+- [0, 1, 0]
+- [0, 0, 1]
+global_trans_matrix:
+- [1, 0, 0]
+- [0, -1, 0]
+- [0, 0, -1]
+robot_pose:
+- [0, -0.5500, 0.3100, 0.6892, 0, 0, 0.7246]
+- [0, -0.5500, 0.3100, 0.6892, 0, 0, 0.7246]
+planner: curobo
+dual_arm: false
+rotate_lim: [0.1, 0.8]
+grasp_perfect_direction: [right, left]
+static_camera_list:
+- name: head_camera
+  position: [-0.032, -0.45, 1.35]
+  forward: [0, 0.6, -0.8]
+  left: [-1, 0, 0]
+gripper_mapping:
+- [0.2, 0.001]
+- [0.3, 0.0064]
+- [0.4, 0.012]
+- [0.5, 0.0175]
+- [0.6, 0.023]
+- [0.7, 0.0285]
+- [0.8, 0.034]
+- [0.9, 0.0397]

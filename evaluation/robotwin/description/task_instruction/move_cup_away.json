@@ -1,0 +1,34 @@
+{
+  "full_description": "use the arm to <pick up the cup> and <move it away from the table>. For example, if the cup is on the outward side of the table, you should move it further outward side of the table.",
+  "schema": "{A} notifies the cup, {a} notifies the arm to grab the cup",
+  "preference": "num of words should not exceed 10",
+  "seen": [
+    "Move {A} further outward after picking it up.",
+    "Pick up {A} using {a} and shift it outward.",
+    "Lift {A} and relocate it off the table.",
+    "With {a}, pick up {A} and slide it outward.",
+    "Grab {A} and move it further outward.",
+    "Pick up {A} with {a} and place it outward.",
+    "Lift {A} and set it away from the table.",
+    "Use {a} to grab {A} and move it aside.",
+    "Pick up {A} and shift it further outward.",
+    "Using {a}, lift {A} and move it outward.",
+    "Pick up {A} and move it away.",
+    "Move {A} outward from the table.",
+    "Take {A} and place it further outward.",
+    "Grab {A} and move it further away.",
+    "Lift {A} and shift it outward."
+  ],
+  "unseen": [
+    "Use {a} to grab {A} and move it outward.",
+    "Grab {A} and move it off the table.",
+    "Grab {A} and move it outward.",
+    "Pick up {A} and shift it outward.",
+    "Pick up {A} and move it outward.",
+    "Lift {A} from the table and shift it.",
+    "Use {a} to grab {A} and relocate it.",
+    "Push {A} further from the center.",
+    "Slide {A} outward toward the table edge.",
+    "Take {A} and move it away from the center."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+    "seen": [
+        "Move the {A} onto the pad.",
+        "Place the {A} on the blue pad.",
+        "Put the {A} on top of the pad.",
+        "Pick up the {A} and set it on the pad.",
+        "Grab the {A} and move it to the pad.",
+        "Transfer the {A} to the blue pad.",
+        "Relocate the {A} onto the pad.",
+        "Take the {A} and place it on the pad.",
+        "Shift the {A} to the pad.",
+        "Carry the {A} over to the pad.",
+        "Bring the {A} to the blue pad.",
+        "Set the {A} down on the pad.",
+        "Position the {A} on the pad.",
+        "Drag the {A} to the pad.",
+        "Move the {A} to the blue square pad."
+    ],
+    "unseen": [
+        "Get the {A} onto the pad.",
+        "Drop the {A} on the pad.",
+        "Slide the {A} over to the pad.",
+        "Push the {A} to the blue pad.",
+        "Transport the {A} onto the pad.",
+        "Could you put the {A} on the pad?",
+        "The {A} needs to go on the pad.",
+        "Reposition the {A} to the pad.",
+        "Arrange the {A} on the blue pad.",
+        "Deliver the {A} to the pad."
+    ]
+}

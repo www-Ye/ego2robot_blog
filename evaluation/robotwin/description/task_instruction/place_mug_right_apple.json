@@ -1,0 +1,34 @@
+{
+  "full_description": "use appropriate arm to place the mug on the right of the apple",
+  "schema": "{A} notifies the mug, {B} notifies the apple, {a} notifies the arm to grab the mug",
+  "preference": "num of words should not exceed 10. STRESS THE 'right'.",
+  "seen": [
+    "Use {a} to set {A} right of {B}.",
+    "Position {A} to the right of {B}.",
+    "Move {A} to {B}'s right position.",
+    "Grab {A} with {a} and place it right of {B}.",
+    "Ensure {A} is placed on the right of {B}.",
+    "Grab {A} using {a} and set it to {B}'s right.",
+    "Take {A} with {a} and position it right of {B}.",
+    "Set {A} on the right side of {B}.",
+    "Use {a} to position {A} to {B}'s right.",
+    "Move {A} and place it to {B}'s right.",
+    "Put {A} using {a} on the right of {B}.",
+    "Place {A} directly on {B}'s right.",
+    "Using {a}, position {A} to the right of {B}.",
+    "Set {A} carefully on {B}'s right side.",
+    "Grab {A} using {a} and place it right of {B}."
+  ],
+  "unseen": [
+    "Put {A} to the right of {B}.",
+    "Place {A} on {B}'s right side.",
+    "Grab {A} and place it right of {B}.",
+    "Place {A} on the right of {B}.",
+    "Set {A} to the right of {B}.",
+    "Put {A} to the right of {B}.",
+    "Place {A} rightward of {B} using {a}.",
+    "Set {A} on the right of {B}.",
+    "Move {A} to the right beside {B}.",
+    "Direct {a} to place {A} right of {B}."
+  ]
+}

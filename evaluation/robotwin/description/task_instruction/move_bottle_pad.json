@@ -1,0 +1,51 @@
+{
+  "full_description": "move the bottle onto the pad",
+  "schema": "{A} notifies the bottle, {a} notifies the arm",
+  "preference": "num of words should not exceed 15",
+  "seen": [
+    "Move the {A} onto the pad",
+    "Push the {A} to the pad using {a}",
+    "Use {a} to slide the {A} over to the pad",
+    "Grab the {A} and place it on the pad",
+    "With {a}, move the {A} to the pad area",
+    "Pick up the {A} with {a} and set it on the pad",
+    "Using {a}, relocate the {A} to the pad",
+    "Take the {A} and put it on the pad using {a}",
+    "Grasp the {A} with {a} and move it to the pad",
+    "Use {a} to pick the {A} up and place it on the pad",
+    "Lift the {A} with {a} and set it down on the pad",
+    "With {a}, grab the {A} and slide it onto the pad",
+    "Reach for the {A} using {a} and transfer it to the pad",
+    "Hold the {A} with {a} and bring it over to the pad",
+    "Take the {A} using {a} and position it on the pad"
+  ],
+  "unseen": [
+    "Relocate the {A} to the designated pad",
+    "Transfer the {A} onto the target pad",
+    "Shift the {A} to the pad area",
+    "Convey the {A} to the pad using {a}",
+    "Reposition the {A} so it rests on the pad",
+    "Deliver the {A} to the pad",
+    "Bring the {A} over to the pad with {a}",
+    "Transport the {A} to the pad surface",
+    "Place the {A} at the pad location using {a}",
+    "Guide the {A} onto the pad with {a}"
+  ],
+  "paraphrased": [
+    "Just slide {A} onto the pad.",
+    "Hey, move {A} to the pad for me.",
+    "There's {A} on the table \u2014 put it on the pad.",
+    "Don't leave {A} there, shift it to the pad.",
+    "You see {A}? Slide it over to the pad.",
+    "Go ahead and push {A} onto the pad.",
+    "Could you take {A} and set it on the pad?",
+    "{A} belongs on the pad \u2014 move it over.",
+    "If you spot {A}, relocate it to the pad.",
+    "Get {A} onto the pad, would you?",
+    "Yo, {A} needs to be on the pad.",
+    "Take {A} and pop it on the pad.",
+    "Quick, get {A} on the pad.",
+    "Just put {A} on the pad already.",
+    "Would you mind moving {A} to the pad?"
+  ]
+}

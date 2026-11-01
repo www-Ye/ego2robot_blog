@@ -1,0 +1,52 @@
+urdf_path: ./piper.urdf
+srdf_path: ./piper.srdf
+joint_stiffness: 1000
+joint_damping: 200
+gripper_stiffnes: 1000
+gripper_damping: 200
+move_group: [link6, link6]
+ee_joints: [piper_eef_aligned_joint, piper_eef_aligned_joint]
+arm_joints_name:
+- [joint1, joint2, joint3, joint4, joint5, joint6]
+- [joint1, joint2, joint3, joint4, joint5, joint6]
+gripper_name:
+- base: joint7
+  mimic:
+  - [joint8, 1.0, 0.0]
+- base: joint7
+  mimic:
+  - [joint8, 1.0, 0.0]
+gripper_bias: 0.12
+gripper_scale: [-0.01, 0.04]
+homestate:
+- [0, 0, 0, 0, 0, 0]
+- [0, 0, 0, 0, 0, 0]
+delta_matrix:
+- [1, 0, 0]
+- [0, 1, 0]
+- [0, 0, 1]
+global_trans_matrix:
+- [1, 0, 0]
+- [0, -1, 0]
+- [0, 0, -1]
+robot_pose:
+- [0.0034835461378097676, -0.3680844580888748, 0.7374255703926087, 0.707, 0, 0, 0.707]
+- [0.007844370961189284, -0.3680844580888748, 0.7374255703926087, 0.707, 0, 0, 0.707]
+planner: curobo
+dual_arm: false
+rotate_lim: [0.2, 1]
+grasp_perfect_direction: [front_right, front_left]
+static_camera_list:
+- name: head_camera
+  position: [-0.032, -0.45, 1.35]
+  forward: [0, 0.6, -0.8]
+  left: [-1, 0, 0]
+gripper_mapping:
+- [0.2, 0.001]
+- [0.3, 0.0064]
+- [0.4, 0.012]
+- [0.5, 0.0175]
+- [0.6, 0.023]
+- [0.7, 0.0285]
+- [0.8, 0.034]
+- [0.9, 0.0397]

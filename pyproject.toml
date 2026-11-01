@@ -1,0 +1,45 @@
+[project]
+name = "ego2robot"
+version = "0.1.0"
+description = "Robot data synthesis from egocentric human video"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "numpy<2",
+    "scipy",
+    "pandas",
+    "pyarrow",
+    "omegaconf",
+    "natsort",
+    "joblib",
+    "tqdm",
+    "opencv-python",
+    "Pillow",
+    "av",
+    "mediapy",
+    "matplotlib",
+    "scikit-image",
+    "moviepy<2",
+    "mujoco",
+    "mink",
+    "daqp",
+    "quadprog",
+    "loop-rate-limiters",
+    "PyOpenGL",
+]
+
+[project.optional-dependencies]
+# Raw-video path: hand detection and VLM-based subtask splitting
+raw-video = ["ultralytics", "dashscope"]
+# LeRobot export (scripts/convert_to_lerobot.py)
+lerobot = ["lerobot==0.3.3"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ego2robot*"]
+
+[tool.setuptools.package-data]
+ego2robot = ["robot/xml/**/*"]

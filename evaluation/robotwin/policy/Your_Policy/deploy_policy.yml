@@ -1,0 +1,10 @@
+# Evaluation options
+policy_name: null
+task_name: null
+task_config: null
+ckpt_setting: null
+seed: null
+instruction_type: unseen
+
+# Importable module:function; receives this config, including ckpt_setting.
+model_factory: null

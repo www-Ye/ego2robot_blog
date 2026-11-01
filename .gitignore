@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Pipeline outputs and run logs
+output/
+outputs/
+logs/
+log/
+results/
+eval_result/
+.tmp/
+.cache/
+
+# Datasets
+data/
+lerobot_data/
+*.zip
+*.tar
+*.tar.gz
+
+# Third-party repos and weights
+third_party/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Local environment
+.env
+.vscode/
+.claude/
+**/.DS_Store

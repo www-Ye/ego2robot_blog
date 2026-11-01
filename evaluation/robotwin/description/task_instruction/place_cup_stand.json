@@ -1,0 +1,46 @@
+{
+  "full_description": "use appropriate arm to place the cup on the stand",
+  "schema": "{A} notifies the cup, {B} notifies the stand, {a} notifies the arm to grab the cup",
+  "preference": "num of words should not exceed 10",
+  "seen": [
+    "Grab {A} and set it on {B}.",
+    "Pick {A} and position it on {B}.",
+    "Move {A} using {a} and place on {B}.",
+    "Set {A} on {B} using {a}.",
+    "Grab and put {A} on {B}.",
+    "Lift {A} and position on {B}.",
+    "Position {A} on {B} with {a}.",
+    "Pick {A} up and place on {B}.",
+    "Grab {A} with {a} and move to {B}.",
+    "Take {A} and set it on {B}.",
+    "Use {a} to position {A} on {B}.",
+    "Move {A} onto {B}.",
+    "Place {A} on {B}.",
+    "Transfer {A} using {a} to {B}.",
+    "Carefully place {A} onto {B}."
+  ],
+  "unseen": [
+    "Use {a} to place {A} on {B}.",
+    "Place {A} onto {B} with {a}.",
+    "Place {A} on {B} with {a}.",
+    "Set {A} on {B}.",
+    "Use {a} to place {A} on {B}.",
+    "Place {A} on {B} using {a}.",
+    "Use {a} to grab {A} and place it on {B}.",
+    "Grab {A}, then place it on {B}.",
+    "Grab {A} using {a} and place on {B}.",
+    "Set {A} onto {B} using the right arm."
+  ],
+  "paraphrased": [
+    "Set {A} on {B}.",
+    "Put {A} on the {B} stand with {a}.",
+    "Place {A} onto {B}.",
+    "Take {A} and mount it on {B}.",
+    "Get {A} up on {B}.",
+    "Use {a} to position {A} on {B}.",
+    "Drop {A} on {B}.",
+    "Grab {A} and rest it on {B}.",
+    "Move {A} to {B} and prop it up.",
+    "Sit {A} on top of {B}."
+  ]
+}

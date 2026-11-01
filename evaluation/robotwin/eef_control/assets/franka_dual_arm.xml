@@ -1,0 +1,112 @@
+<mujoco model="franka_dual_arm">
+  <compiler angle="radian"/>
+
+  <default>
+    <joint damping="1.0" armature="0.01"/>
+    <default class="link_inertia">
+      <geom type="sphere" size="0.001" mass="0.1" rgba="0.5 0.5 0.5 0.0"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <body name="footprint" pos="0 0 0">
+
+      <!-- ============ LEFT ARM (Franka Panda) ============ -->
+      <body name="fl_base_link" pos="-0.325 -0.55 0.31" quat="0.6892 0 0 0.7246">
+        <body name="fl_link1" pos="0 0 0.333">
+          <joint name="fl_joint1" type="hinge" axis="0 0 1" range="-10 10"/>
+          <geom class="link_inertia"/>
+          <body name="fl_link2" pos="0 0 0" quat="0.7071068 -0.7071068 0 0">
+            <joint name="fl_joint2" type="hinge" axis="0 0 1" range="-10 10"/>
+            <geom class="link_inertia"/>
+            <body name="fl_link3" pos="0 -0.316 0" quat="0.7071068 0.7071068 0 0">
+              <joint name="fl_joint3" type="hinge" axis="0 0 1" range="-10 10"/>
+              <geom class="link_inertia"/>
+              <body name="fl_link4" pos="0.0825 0 0" quat="0.7071068 0.7071068 0 0">
+                <joint name="fl_joint4" type="hinge" axis="0 0 1" range="-10 10"/>
+                <geom class="link_inertia"/>
+                <body name="fl_link5" pos="-0.0825 0.384 0" quat="0.7071068 -0.7071068 0 0">
+                  <joint name="fl_joint5" type="hinge" axis="0 0 1" range="-10 10"/>
+                  <geom class="link_inertia"/>
+                  <body name="fl_link6" pos="0 0 0" quat="0.7071068 0.7071068 0 0">
+                    <joint name="fl_joint6" type="hinge" axis="0 0 1" range="-10 10"/>
+                    <geom class="link_inertia"/>
+                    <body name="fl_link7" pos="0.088 0 0" quat="0.7071068 0.7071068 0 0">
+                      <joint name="fl_joint7" type="hinge" axis="0 0 1" range="-10 10"/>
+                      <geom class="link_inertia"/>
+                      <body name="fl_link8" pos="0 0 0.107">
+                        <body name="fl_hand" pos="0 0 0" quat="0.9238795 0 0 -0.3826834">
+                          <body name="fl_eef_aligned" pos="0 0 0" quat="0 0.7071068 0 0.7071068">
+                            <site name="left_tcp" pos="0.15 0 0" quat="0.7071068 -0.7071068 0 0" size="0.005" rgba="1 0 0 1"/>
+                            <site name="left_camera" pos="0.07 0.032 0.065" quat="0.9800666 0 0.1986693 0" size="0.005" rgba="0 1 0 1"/>
+                          </body>
+                          <body name="fl_leftfinger" pos="0 0 0.0584">
+                            <joint name="fl_finger_joint1" type="slide" axis="0 1 0" range="0 0.04"/>
+                            <geom class="link_inertia"/>
+                          </body>
+                          <body name="fl_rightfinger" pos="0 0 0.0584">
+                            <joint name="fl_finger_joint2" type="slide" axis="0 -1 0" range="0 0.04"/>
+                            <geom class="link_inertia"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ============ RIGHT ARM (Franka Panda) ============ -->
+      <body name="fr_base_link" pos="0.325 -0.55 0.31" quat="0.6892 0 0 0.7246">
+        <body name="fr_link1" pos="0 0 0.333">
+          <joint name="fr_joint1" type="hinge" axis="0 0 1" range="-10 10"/>
+          <geom class="link_inertia"/>
+          <body name="fr_link2" pos="0 0 0" quat="0.7071068 -0.7071068 0 0">
+            <joint name="fr_joint2" type="hinge" axis="0 0 1" range="-10 10"/>
+            <geom class="link_inertia"/>
+            <body name="fr_link3" pos="0 -0.316 0" quat="0.7071068 0.7071068 0 0">
+              <joint name="fr_joint3" type="hinge" axis="0 0 1" range="-10 10"/>
+              <geom class="link_inertia"/>
+              <body name="fr_link4" pos="0.0825 0 0" quat="0.7071068 0.7071068 0 0">
+                <joint name="fr_joint4" type="hinge" axis="0 0 1" range="-10 10"/>
+                <geom class="link_inertia"/>
+                <body name="fr_link5" pos="-0.0825 0.384 0" quat="0.7071068 -0.7071068 0 0">
+                  <joint name="fr_joint5" type="hinge" axis="0 0 1" range="-10 10"/>
+                  <geom class="link_inertia"/>
+                  <body name="fr_link6" pos="0 0 0" quat="0.7071068 0.7071068 0 0">
+                    <joint name="fr_joint6" type="hinge" axis="0 0 1" range="-10 10"/>
+                    <geom class="link_inertia"/>
+                    <body name="fr_link7" pos="0.088 0 0" quat="0.7071068 0.7071068 0 0">
+                      <joint name="fr_joint7" type="hinge" axis="0 0 1" range="-10 10"/>
+                      <geom class="link_inertia"/>
+                      <body name="fr_link8" pos="0 0 0.107">
+                        <body name="fr_hand" pos="0 0 0" quat="0.9238795 0 0 -0.3826834">
+                          <body name="fr_eef_aligned" pos="0 0 0" quat="0 0.7071068 0 0.7071068">
+                            <site name="right_tcp" pos="0.15 0 0" quat="0.7071068 -0.7071068 0 0" size="0.005" rgba="0 0 1 1"/>
+                            <site name="right_camera" pos="0.07 0.032 0.065" quat="0.9800666 0 0.1986693 0" size="0.005" rgba="0 1 0 1"/>
+                          </body>
+                          <body name="fr_leftfinger" pos="0 0 0.0584">
+                            <joint name="fr_finger_joint1" type="slide" axis="0 1 0" range="0 0.04"/>
+                            <geom class="link_inertia"/>
+                          </body>
+                          <body name="fr_rightfinger" pos="0 0 0.0584">
+                            <joint name="fr_finger_joint2" type="slide" axis="0 -1 0" range="0 0.04"/>
+                            <geom class="link_inertia"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+    </body>
+  </worldbody>
+</mujoco>

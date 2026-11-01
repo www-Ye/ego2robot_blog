@@ -1,0 +1,71 @@
+# ACone raw-video pipeline with calibrated cameras.
+# Usage: python scripts/run_pipeline.py --config configs/arx.yaml
+
+mode:
+  - subtask
+  - depth_pose
+  - hand
+  - action
+  - smoothing
+  - arm_segmentation
+  - hand_inpaint
+  - robot_inpaint
+
+skip_existing: true
+n_processes: 1
+
+# VLM subtask splitting
+vlm_model: "qwen3.5"
+task_description: "bimanual manipulation task"
+
+# Depth / Pose (DA3)
+depth_model: da3nested
+da3_model_root: "${oc.env:DA3_MODEL_ROOT,third_party/depth-anything-3/models}"
+da3_model_dir: "${oc.env:DA3_MODEL_DIR,third_party/depth-anything-3/models/DA3-LARGE-1.1}"
+da3_process_res: 504
+
+# Hand reconstruction backend: AnyHand (sub-backend WiLoR) + Dyn-HaMR refine
+hand_backend: anyhand
+anyhand_backend: wilor
+anyhand_root: "${oc.env:ANYHAND_ROOT,third_party/AnyHand}"
+wilor_root: "${oc.env:WILOR_ROOT,third_party/WiLoR}"
+hand_det_thresh: 0.3
+# Optional temporal refinement on top of AnyHand+WiLoR
+dynhamr_enabled: false
+dynhamr_root: "${oc.env:DYNHAMR_ROOT,third_party/Dyn-HaMR}"
+dynhamr_python: "${oc.env:DYNHAMR_PYTHON,python}"
+dynhamr_z_min: 0.15
+dynhamr_z_max: 0.4
+dynhamr_gap_fill: 3
+anyhand_focal: 2500
+
+# Segmentation
+sam3_checkpoint: "${oc.env:SAM3_CHECKPOINT,third_party/sam3/checkpoints/sam3/sam3.pt}"
+sam3_text_prompt: "person"
+
+# Robot (ACone)
+robot: ACone
+robot_pool: [ACone]
+# Use calibrated robot bases.
+use_calibration_base: true
+bimanual_setup: shoulders
+target_hand: both
+constrained_hand: true
+depth_for_overlay: true
+grasp_finger_mode: "index_only"
+debug_cameras: ["birdview"]
+enable_cross_collision: true
+
+# Camera (fixed, known intrinsics/extrinsics)
+known_intrinsics: true
+camera_intrinsics: "${oc.env:ARX_CAM_INTRINSICS,/path/to/arx/camera/cam_intrinsics.json}"
+camera_extrinsics: "${oc.env:ARX_CAM_EXTRINSICS,/path/to/arx/camera/camera_extrinsics_ego_bimanual_shoulders.json}"
+
+# Data paths
+data_root_dir: "${oc.env:DATA_ROOT,/path/to/arx/prepared}"
+processed_data_root_dir: "${oc.env:PROCESSED_DATA_ROOT,/path/to/arx/processed}"
+demo_name: ""
+
+# Video
+input_resolution: 480
+output_resolution: 480

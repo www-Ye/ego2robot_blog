@@ -1,0 +1,238 @@
+<?xml version="1.0"?>
+<!--
+  ARX-L5 URDF — hand-derived from ego2robot/robot/xml/arx_l5/arx_l5.xml.
+  Body offsets (xyz + rpy from MJCF quat) preserved exactly. Inertials copied
+  from MJCF diaginertia + quat and rotated into link frame. Meshes reused from
+  the same assets/ directory as the MJCF (link{1..8}.obj, base_link.obj).
+
+  Kinematic chain:
+    base_link
+      → joint1 (revolute, Z, [-3.14, 3.14])       → link1
+      → joint2 (revolute, Y, [ 0,    3.14])        → link2
+      → joint3 (revolute, Y, [ 0,    3.14])  180°X → link3
+      → joint4 (revolute, Y, [-1.7,  1.7])         → link4
+      → joint5 (revolute, Z, [-1.7,  1.7])         → link5
+      → joint6 (revolute, X, [-3.14, 3.14]) 180°X  → link6
+        → tool_frame  (fixed at MJCF attachment_site pose)
+        → joint7 (prismatic, Y, [0, 0.044])         → link7   (finger)
+        → joint8 (prismatic, Y, [-0.044, 0])        → link8   (finger)
+-->
+<robot name="arx_l5">
+
+  <!-- ─── base_link ─── -->
+  <link name="base_link">
+    <visual>
+      <geometry><mesh filename="assets/base_link.obj"/></geometry>
+      <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
+    </visual>
+    <collision>
+      <geometry><mesh filename="assets/base_link.obj"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.03" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="1e-3" iyy="1e-3" izz="1e-3" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- ─── joint1  (revolute Z, ±3.14 rad) ─── -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 0.0565" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="3.14"/>
+  </joint>
+  <link name="link1">
+    <visual>
+      <geometry><mesh filename="assets/link1.obj"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="assets/link1.obj"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0050395 -0.0077407 0.020897" rpy="0 0 0"/>
+      <mass value="0.096804"/>
+      <!-- diaginertia in principal frame; keep as diagonal approximation -->
+      <inertia ixx="0.000118945" iyy="9.40205e-05" izz="4.70346e-05"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- ─── joint2  (revolute Y, [0, 3.14]) ─── -->
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0.02 0 0.047" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="3.14" effort="100" velocity="3.14"/>
+  </joint>
+  <link name="link2">
+    <visual>
+      <geometry><mesh filename="assets/link2.obj"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="assets/link2.obj"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.12992 -0.0011822 -2.6366e-05" rpy="0 0 0"/>
+      <mass value="1.1988"/>
+      <inertia ixx="0.0164704" iyy="0.01646" izz="0.000649595"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- ─── joint3  (revolute Y, [0, 3.14])   MJCF body has 180° X rotation ─── -->
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="-0.264 0 0" rpy="3.14159265 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="3.14" effort="100" velocity="3.14"/>
+  </joint>
+  <link name="link3">
+    <visual>
+      <geometry><mesh filename="assets/link3.obj"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="assets/link3.obj"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.16181 0.0011723 -0.05455" rpy="0 0 0"/>
+      <mass value="0.84082"/>
+      <inertia ixx="0.0084909" iyy="0.00841207" izz="0.000747034"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- ─── joint4  (revolute Y, ±1.7) ─── -->
+  <joint name="joint4" type="revolute">
+    <parent link="link3"/>
+    <child link="link4"/>
+    <origin xyz="0.245 -5e-05 -0.06" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.7" upper="1.7" effort="40" velocity="3.14"/>
+  </joint>
+  <link name="link4">
+    <visual>
+      <geometry><mesh filename="assets/link4.obj"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="assets/link4.obj"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.041751 0.0054236 -0.03337" rpy="0 0 0"/>
+      <mass value="0.12432"/>
+      <inertia ixx="0.000303193" iyy="0.000235316" izz="0.000101491"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- ─── joint5  (revolute Z, ±1.7) ─── -->
+  <joint name="joint5" type="revolute">
+    <parent link="link4"/>
+    <child link="link5"/>
+    <origin xyz="0.073914 5e-05 -0.083391" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.7" upper="1.7" effort="10" velocity="3.14"/>
+  </joint>
+  <link name="link5">
+    <visual>
+      <geometry><mesh filename="assets/link5.obj"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="assets/link5.obj"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-8.3435e-05 -1.5428e-05 0.052216" rpy="0 0 0"/>
+      <mass value="0.63601"/>
+      <inertia ixx="0.000848329" iyy="0.00082" izz="0.000251671"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- ─── joint6  (revolute X, ±3.14)   MJCF body has 180° X rotation ─── -->
+  <joint name="joint6" type="revolute">
+    <parent link="link5"/>
+    <child link="link6"/>
+    <origin xyz="0.025286 0 0.083391" rpy="3.14159265 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="3.14"/>
+  </joint>
+  <link name="link6">
+    <visual>
+      <geometry><mesh filename="assets/link6.obj"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="assets/link6.obj"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.041697 2.4368e-05 0.00014464" rpy="0 0 0"/>
+      <mass value="0.44089"/>
+      <inertia ixx="0.0005" iyy="0.00038" izz="0.00028"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- ─── tool_frame  (fixed, matches MJCF attachment_site) ─── -->
+  <link name="tool_frame"/>
+  <joint name="tool_frame_joint" type="fixed">
+    <parent link="link6"/>
+    <child link="tool_frame"/>
+    <!-- MJCF quat [0, 0.7071, 0, 0.7071] wxyz → rpy [π, -π/2, 0] -->
+    <origin xyz="0.13657 0 0" rpy="3.14159265 -1.57079633 0"/>
+  </joint>
+
+  <!-- ─── joint7  (prismatic Y, [0, 0.044])   finger ─── -->
+  <joint name="joint7" type="prismatic">
+    <parent link="link6"/>
+    <child link="link7"/>
+    <origin xyz="0.08657 0.024896 -0.0002436" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="0.044" effort="10" velocity="0.5"/>
+  </joint>
+  <link name="link7">
+    <visual>
+      <geometry><mesh filename="assets/link7.obj"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="assets/link7.obj"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.00035522 -0.007827 -0.0029883" rpy="0 0 0"/>
+      <mass value="0.064798"/>
+      <inertia ixx="3e-05" iyy="3e-05" izz="2e-05" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- ─── joint8  (prismatic Y, [-0.044, 0])  finger mirror ─── -->
+  <joint name="joint8" type="prismatic">
+    <parent link="link6"/>
+    <child link="link8"/>
+    <origin xyz="0.08657 -0.0249 -0.00024366" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.044" upper="0" effort="10" velocity="0.5"/>
+  </joint>
+  <link name="link8">
+    <visual>
+      <geometry><mesh filename="assets/link8.obj"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="assets/link8.obj"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.000355223 0.00782769 0.00242006" rpy="0 0 0"/>
+      <mass value="0.0647982"/>
+      <inertia ixx="3e-05" iyy="3e-05" izz="2e-05" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+</robot>

@@ -1,0 +1,34 @@
+{
+  "full_description": "use appropriate arm to place the apple on the stand",
+  "schema": "{A} notifies the apple, {B} notifies the stand, {a} notifies the arm to grab the apple",
+  "preference": "num of words should not exceed 10",
+  "seen": [
+    "Grab {A} and set it on {B}.",
+    "Pick {A} and position it on {B}.",
+    "Move {A} using {a} and place on {B}.",
+    "Set {A} on {B} using {a}.",
+    "Grab and put {A} on {B}.",
+    "Lift {A} and position on {B}.",
+    "Position {A} on {B} with {a}.",
+    "Pick {A} up and place on {B}.",
+    "Grab {A} with {a} and move to {B}.",
+    "Take {A} and set it on {B}.",
+    "Use {a} to position {A} on {B}.",
+    "Move {A} onto {B}.",
+    "Place {A} on {B}.",
+    "Transfer {A} using {a} to {B}.",
+    "Carefully place {A} onto {B}."
+  ],
+  "unseen": [
+    "Use {a} to place {A} on {B}.",
+    "Place {A} onto {B} with {a}.",
+    "Place {A} on {B} with {a}.",
+    "Set {A} on {B}.",
+    "Use {a} to place {A} on {B}.",
+    "Place {A} on {B} using {a}.",
+    "Use {a} to grab {A} and place it on {B}.",
+    "Grab {A}, then place it on {B}.",
+    "Grab {A} using {a} and place on {B}.",
+    "Set {A} onto {B} using the right arm."
+  ]
+}

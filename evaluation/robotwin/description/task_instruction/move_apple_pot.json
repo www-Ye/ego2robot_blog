@@ -1,0 +1,34 @@
+{
+  "full_description": "there is an apple and a pot on the table, use one arm to <pick up the apple> and <move it to beside the pot>",
+  "schema": "{A} notifies the pot, {B} notifies the apple, {a} notifies the arm to grab the apple",
+  "preference": "num of words should not exceed 10",
+  "seen": [
+    "Use {a} to grab {B} and move it next to {A}",
+    "Pick {B} up with {a} then place near {A}",
+    "Move {B} from its spot to near {A}",
+    "Lift {B} using {a} and drop it beside {A}",
+    "Grab {B} and place it close to {A}",
+    "Take {B} with {a} and set it next to {A}",
+    "Pick {B} up and position it beside {A}",
+    "Using {a}, lift {B} and place it by {A}",
+    "Lift {B} and move it near {A}",
+    "Pick {B} up and move it next to {A}",
+    "Grab {B} with {a} and set it near {A}",
+    "Place {B} beside {A} after picking it up",
+    "Use {a} to lift {B} then place near {A}",
+    "Move {B} beside {A} after lifting it",
+    "Set {B} near {A} after picking it up"
+  ],
+  "unseen": [
+    "Pick up {B} and move it near {A}",
+    "Grab {B} and set it beside {A}",
+    "Lift {B} and place it beside {A}",
+    "Use {a} to grab {B} and place it by {A}",
+    "Pick up {B} and set it beside {A}",
+    "Grab {B} and move it near {A}",
+    "Grab {B} and place it near {A}",
+    "Use {a} to pick up {B} and move it beside {A}",
+    "Grab {B} and place it beside {A}",
+    "Use {a} to pick up {B}, move it near {A}"
+  ]
+}
